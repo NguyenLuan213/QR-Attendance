@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample QR Codes for Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .qr-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .qr-code {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .qr-text {
+            font-family: monospace;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+        h1 { color: #333; }
+        h2 { color: #666; margin-top: 30px; }
+        .instructions {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Sample QR Codes for QR Attendance App Testing</h1>
+        
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <p>Use these QR codes to test the QR Attendance app. Each QR code contains the format <code>ATTEND:&lt;MSSV&gt;</code> where MSSV is a sample student ID.</p>
+            <p>Scan these codes with the app's camera scanner or use the manual entry feature.</p>
+        </div>
+
+        <h2>Sample Student IDs</h2>
+        
+        <div class="qr-section">
+            <h3>Computer Science Students</h3>
+            <div class="qr-code">
+                <canvas id="qr1"></canvas>
+                <div class="qr-text">ATTEND:2112345</div>
+            </div>
+            <div class="qr-code">
+                <canvas id="qr2"></canvas>
+                <div class="qr-text">ATTEND:2112346</div>
+            </div>
+            <div class="qr-code">
+                <canvas id="qr3"></canvas>
+                <div class="qr-text">ATTEND:2112347</div>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <h3>Engineering Students</h3>
+            <div class="qr-code">
+                <canvas id="qr4"></canvas>
+                <div class="qr-text">ATTEND:2212345</div>
+            </div>
+            <div class="qr-code">
+                <canvas id="qr5"></canvas>
+                <div class="qr-text">ATTEND:2212346</div>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <h3>Business Students</h3>
+            <div class="qr-code">
+                <canvas id="qr6"></canvas>
+                <div class="qr-text">ATTEND:2312345</div>
+            </div>
+            <div class="qr-code">
+                <canvas id="qr7"></canvas>
+                <div class="qr-text">ATTEND:2312346</div>
+            </div>
+        </div>
+
+        <h2>Manual Entry Testing</h2>
+        <p>You can also manually enter these student IDs in the app:</p>
+        <ul>
+            <li>2112345, 2112346, 2112347 (Computer Science)</li>
+            <li>2212345, 2212346 (Engineering)</li>
+            <li>2312345, 2312346 (Business)</li>
+        </ul>
+
+        <h2>Testing Scenarios</h2>
+        <ol>
+            <li><strong>Basic Scanning:</strong> Scan any QR code above to test basic functionality</li>
+            <li><strong>Duplicate Prevention:</strong> Scan the same QR code multiple times on the same day - should update timestamp, not create duplicates</li>
+            <li><strong>Manual Entry:</strong> Use the manual input field to enter student IDs</li>
+            <li><strong>History View:</strong> Check the History tab to see all scanned records</li>
+            <li><strong>CSV Export:</strong> Export the attendance data to CSV file</li>
+            <li><strong>Reset Function:</strong> Clear all records using the Reset button</li>
+        </ol>
+    </div>
+
+    <script>
+        // Generate QR codes
+        const qrData = [
+            'ATTEND:2112345',
+            'ATTEND:2112346', 
+            'ATTEND:2112347',
+            'ATTEND:2212345',
+            'ATTEND:2212346',
+            'ATTEND:2312345',
+            'ATTEND:2312346'
+        ];
+
+        qrData.forEach((data, index) => {
+            const canvas = document.getElementById(`qr${index + 1}`);
+            QRCode.toCanvas(canvas, data, {
+                width: 150,
+                height: 150,
+                margin: 2,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function (error) {
+                if (error) console.error(error);
+            });
+        });
+    </script>
+</body>
+</html>
